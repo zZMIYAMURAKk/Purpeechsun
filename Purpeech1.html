@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purpeech Concert - เพลงใหม่มาเดือนหน้านะคร้าบ!!!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e40af 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .concert-title {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            background: linear-gradient(45deg, #ffffff, #fbbf24, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+            to { text-shadow: 0 0 40px rgba(255, 255, 255, 0.8); }
+        }
+
+        .announcement {
+            font-size: 2rem;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .sunflower {
+            position: absolute;
+            color: #fbbf24;
+            font-size: 3rem;
+            animation: rotate 10s linear infinite;
+        }
+
+        .sunflower:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .sunflower:nth-child(2) { top: 20%; right: 15%; animation-delay: 2s; }
+        .sunflower:nth-child(3) { bottom: 60%; left: 5%; animation-delay: 4s; }
+        .sunflower:nth-child(4) { bottom: 70%; right: 10%; animation-delay: 6s; }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .floating-sunflowers {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-sunflower {
+            position: absolute;
+            color: #fbbf24;
+            opacity: 0.3;
+            animation: float 15s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .concert-image {
+            max-width: 100%;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .concert-image:hover {
+            transform: scale(1.02);
+        }
+
+        .youtube-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff0000, #ff4444);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+        }
+
+        .youtube-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 0, 0, 0.5);
+        }
+
+        .info-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stage-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .light {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: spotlight 8s ease-in-out infinite;
+        }
+
+        .light:nth-child(1) {
+            top: 10%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .light:nth-child(2) {
+            top: 30%;
+            right: 25%;
+            animation-delay: 2s;
+        }
+
+        .light:nth-child(3) {
+            bottom: 20%;
+            left: 30%;
+            animation-delay: 4s;
+        }
+
+        @keyframes spotlight {
+            0%, 100% { opacity: 0.1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.2); }
+        }
+
+        @media (max-width: 768px) {
+            .concert-title {
+                font-size: 2.5rem;
+            }
+            
+            .announcement {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stage-lights">
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+    </div>
+
+    <div class="floating-sunflowers">
+        <div class="floating-sunflower" style="left: 10%; animation-delay: 0s; font-size: 2rem;">🌻</div>
+        <div class="floating-sunflower" style="left: 30%; animation-delay: 3s; font-size: 1.5rem;">🌻</div>
+        <div class="floating-sunflower" style="left: 50%; animation-delay: 6s; font-size: 2.5rem;">🌻</div>
+        <div class="floating-sunflower" style="left: 70%; animation-delay: 9s; font-size: 1.8rem;">🌻</div>
+        <div class="floating-sunflower" style="left: 90%; animation-delay: 12s; font-size: 2.2rem;">🌻</div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="sunflower">🌻</div>
+            <div class="sunflower">🌻</div>
+            <div class="sunflower">🌻</div>
+            <div class="sunflower">🌻</div>
+            
+            <h1 class="concert-title">PURPEECH</h1>
+            <div class="announcement">
+                🎵 เพลงใหม่มาเดือนหน้านะคร้าบ!!! 🎵
+            </div>
+        </header>
+
+        <div class="info-section">
+            <h2 style="font-size: 2rem; margin-bottom: 20px; text-align: center;">
+                🎤 Live Concert Experience 🎤
+            </h2>
+            <p style="font-size: 1.2rem; text-align: center; line-height: 1.6;">
+                เตรียมพบกับการแสดงสุดพิเศษ พร้อมเพลงใหม่ล่าสุดที่จะทำให้คุณหลงใหล
+                ในบรรยากาศดนตรีที่เต็มไปด้วยอารมณ์และความหมาย
+            </p>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="https://youtube.com/@purpeech?si=tv8bq1bifHzmFhYy" class="youtube-link" target="_blank">
+                📺 ดู Purpeech บน YouTube
+            </a>
+        </div>
+
+
+
+        <div style="text-align: center; margin: 40px 0;">
+            <div style="background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 20px; backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                <h3 style="font-size: 2rem; margin-bottom: 20px;">🎤 LIVE STAGE 🎤</h3>
+                <div style="width: 100%; height: 300px; background: linear-gradient(135deg, #1e40af 0%, #3730a3 50%, #1e1b4b 100%); border-radius: 15px; position: relative; display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);">
+                    <div style="background: rgba(31, 41, 55, 0.8); padding: 15px 30px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, 0.3);">
+                        <span style="font-size: 1.5rem; font-weight: bold;">ON AIR</span>
+                    </div>
+                    <div style="position: absolute; top: 20px; left: 30px; font-size: 2rem;">🌻</div>
+                    <div style="position: absolute; top: 30px; right: 40px; font-size: 1.8rem;">🌻</div>
+                    <div style="position: absolute; bottom: 25px; left: 50px; font-size: 2.2rem;">🌻</div>
+                    <div style="position: absolute; bottom: 20px; right: 30px; font-size: 2rem;">🌻</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="https://youtube.com/@purpeech?si=tv8bq1bifHzmFhYy" class="youtube-link" target="_blank">
+                📺 ดู Purpeech บน YouTube
+            </a>
+        </div>
+
+        <div class="info-section">
+            <h3 style="font-size: 1.8rem; margin-bottom: 15px; text-align: center;">
+                🌻 ติดตามความเคลื่อนไหว 🌻
+            </h3>
+            <p style="text-align: center; font-size: 1.1rem;">
+                อย่าลืมติดตาม Purpeech เพื่อรับข่าวสารล่าสุดและเพลงใหม่ที่กำลังจะมา!
+            </p>
+        </div>
+
+        <footer style="text-align: center; padding: 40px 0; opacity: 0.8;">
+            <p>2025 Purpeech Concert | ขอบคุณที่รอติดตาม 🎶</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create dynamic sunflower animation
+        function createFloatingSunflower() {
+            const sunflower = document.createElement('div');
+            sunflower.textContent = '🌻';
+            sunflower.style.position = 'fixed';
+            sunflower.style.left = Math.random() * 100 + '%';
+            sunflower.style.top = '100vh';
+            sunflower.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            sunflower.style.opacity = Math.random() * 0.5 + 0.3;
+            sunflower.style.pointerEvents = 'none';
+            sunflower.style.zIndex = '-1';
+            sunflower.style.animation = `float ${Math.random() * 10 + 10}s linear infinite`;
+            
+            document.body.appendChild(sunflower);
+            
+            setTimeout(() => {
+                if (sunflower.parentNode) {
+                    sunflower.parentNode.removeChild(sunflower);
+                }
+            }, 20000);
+        }
+
+        // Create floating sunflowers periodically
+        setInterval(createFloatingSunflower, 3000);
+
+        // Add click effect to title
+        document.querySelector('.concert-title').addEventListener('click', function() {
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = 'glow 2s ease-in-out infinite alternate';
+            }, 100);
+        });
+
+        // Add sparkle effect on mouse move
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() < 0.1) {
+                const sparkle = document.createElement('div');
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.color = '#fbbf24';
+                sparkle.style.fontSize = '20px';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.zIndex = '1000';
+                sparkle.textContent = '✨';
+                sparkle.style.animation = 'sparkle 1s ease-out forwards';
+                
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    if (sparkle.parentNode) {
+                        sparkle.parentNode.removeChild(sparkle);
+                    }
+                }, 1000);
+            }
+        });
+
+        // Add sparkle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes sparkle {
+                0% { opacity: 1; transform: scale(1) translateY(0); }
+                100% { opacity: 0; transform: scale(0.5) translateY(-50px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
